@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>catatan kecil buat kamu.</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=IBM+Plex+Mono:ital,wght@0,400;0,600;1,400&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['"Lora"', 'Georgia', 'serif'],
+                        hand: ['"Caveat"', 'cursive'],
+                        mono: ['"IBM Plex Mono"', 'monospace'],
+                    },
+                    colors: {
+                        paper: '#F6F1E7',
+                        paperDark: '#ECE4D5',
+                        desk: '#E7DFD0',
+                        ink: '#2B2927',
+                        inkLight: '#5C5852',
+                        moss: '#3A5A40',
+                        brick: '#BC4749',
+                        memoYellow: '#F3E7B3',
+                        memoSage: '#DCE3D5',
+                        memoPink: '#EED5D2'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        :root {
+            --paper-bg: #F6F1E7;
+            --ink-color: #2B2927;
+        }
+
+        body {
+            background-color: #E7DFD0;
+            background-image:
+                radial-gradient(rgba(43, 41, 39, 0.08) 1px, transparent 0),
+                radial-gradient(rgba(188, 71, 73, 0.04) 1px, transparent 0),
+                linear-gradient(to bottom, #EAE2D3 0%, #DFD5C3 100%);
+            background-size: 24px 24px, 37px 37px, 100% 100%;
+            background-position: 0 0, 13px 17px, 0 0;
+            color: var(--ink-color);
+            overflow-x: hidden;
+        }
+
+        .washi-tape {
+            background-color: rgba(218, 198, 155, 0.72);
+            background-image: repeating-linear-gradient(
+                -45deg,
+                rgba(255, 255, 255, 0.18),
+                rgba(255, 255, 255, 0.18) 6px,
+                transparent 6px,
+                transparent 12px
+            );
+            box-shadow: 0 1px 2px rgba(43, 41, 39, 0.12);
+            backdrop-filter: blur(1px);
+            border-left: 1px dashed rgba(43, 41, 39, 0.18);
+            border-right: 1px dashed rgba(43, 41, 39, 0.18);
+            pointer-events: none;
+        }
+
+        .washi-moss { background-color: rgba(58, 90, 64, 0.25); }
+        .washi-brick { background-color: rgba(188, 71, 73, 0.22); }
+
+        .zine-card {
+            background-color: #F6F1E7;
+            border: 1.5px solid #2B2927;
+            box-shadow: 4px 5px 0px #2B2927;
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .zine-card-soft {
+            background-color: #FAF6EE;
+            border: 1px solid rgba(43, 41, 39, 0.35);
+            box-shadow: 3px 4px 12px rgba(43, 41, 39, 0.08);
+        }
+
+        .ruled-paper {
+            background-color: #FAF7F0;
+            background-image: linear-gradient(rgba(43, 41, 39, 0.09) 1px, transparent 1px);
+            background-size: 100% 2.1rem;
+            line-height: 2.1rem;
+        }
+
+        .envelope-flap {
+            transform-origin: top center;
+            transition: transform 0.6s cubic-bezier(0.34, 1.25, 0.64, 1);
+        }
+
+        .sketch-char-left,
+        .sketch-char-right {
+            transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+            transform-origin: bottom center;
+        }
+        .is-hugging .sketch-char-left { transform: translateX(30px) rotate(6deg); }
+        .is-hugging .sketch-char-right { transform: translateX(-30px) rotate(-6deg); }
+
+        .hug-arm-front {
+            transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+            transform-origin: 60px 66px;
+        }
+        .is-hugging .hug-arm-front { transform: rotate(-10deg) translateX(6px); }
+
+        @keyframes gentleSway {
+            0%, 100% { transform: rotate(0deg); }
+            25% { transform: rotate(-2.2deg); }
+            75% { transform: rotate(2.2deg); }
+        }
+        .is-hugging .hug-group-sway {
+            animation: gentleSway 1.5s ease-in-out infinite;
+            animation-delay: 0.5s;
+        }
+
+        @keyframes spinReel {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .tape-spinning {
+            animation: spinReel 3s linear infinite;
+            transform-origin: center;
+        }
+
+        @keyframes eqBounce {
+            0%, 100% { height: 4px; }
+            50% { height: 14px; }
+        }
+        .eq-bar {
+            width: 3px;
+            height: 4px;
+            background-color: #BC4749;
+            transition: height 0.2s ease;
+        }
+        .eq-playing .eq-bar:nth-child(1) { animation: eqBounce 0.6s ease-in-out infinite; }
+        .eq-playing .eq-bar:nth-child(2) { animation: eqBounce 0.45s ease-in-out infinite 0.15s; }
+        .eq-playing .eq-bar:nth-child(3) { animation: eqBounce 0.7s ease-in-out infinite 0.3s; }
+        .eq-playing .eq-bar:nth-child(4) { animation: eqBounce 0.5s ease-in-out infinite 0.1s; }
+
+        @keyframes floatInkHeart {
+            0% { opacity: 0; transform: translateY(4px) scale(0.7) rotate(-8deg); }
+            25% { opacity: 1; }
+            100% { opacity: 0; transform: translateY(-65px) scale(1.15) rotate(10deg); }
+        }
+        .ink-heart-particle {
+            position: fixed;
+            pointer-events: none;
+            z-index: 6000;
+            animation: floatInkHeart 1.7s ease-out forwards;
+        }
+
+        .check-item input:checked + label .check-text {
+            text-decoration: line-through;
+            text-decoration-thickness: 1.5px;
+            text-decoration-color: #BC4749;
+            color: #7A756E;
+        }
+        .check-item input:checked + label .hand-box-check {
+            opacity: 1;
+            stroke-dashoffset: 0;
+        }
+        .hand-box-check {
+            opacity: 0;
+            stroke-dasharray: 24;
+            stroke-dashoffset: 24;
+            transition: stroke-dashoffset 0.3s ease, opacity 0.15s ease;
+        }
+
+        @keyframes slipNote {
+            0% { transform: translateY(6px) rotate(-1.5deg); opacity: 0.3; }
+            100% { transform: translateY(0) rotate(0.8deg); opacity: 1; }
+        }
+        .note-slip-anim {
+            animation: slipNote 0.35s ease-out forwards;
+        }
+    </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-memoYellow selection:text-ink pb-24">
+
+    <nav class="relative z-40 max-w-3xl mx-auto px-4 pt-5 pb-2 flex flex-wrap items-center justify-between gap-2 text-xs font-mono">
+        <div class="flex items-center gap-2 text-inkLight">
+            <span class="inline-block w-2 h-2 rounded-full bg-moss"></span>
+            <span id="topLocationDate">meja kerja • hari ini</span>
+        </div>
+
+        <button type="button" id="rainToggleBtn" onclick="toggleRainSound()" class="px-2.5 py-1.5 bg-paper border border-ink/50 hover:border-ink text-ink transition active:translate-y-0.5 cursor-pointer">
+            [ suara hujan: <span id="rainStateText" class="font-bold text-inkLight">off</span> ]
+        </button>
+    </nav>
+
+    <main class="max-w-3xl mx-auto px-4 pt-6 space-y-12">
+
+        <!-- Header -->
+        <header id="zineHeaderSection" class="relative max-w-xl">
+            <div class="flex flex-wrap items-center gap-2 mb-3">
+                <div id="zineTagBadge" class="inline-block bg-paper border border-ink px-2.5 py-0.5 font-mono text-[11px] uppercase tracking-wider -rotate-1">Hey, there! Got you something</div>
+            </div>
+            <h1 class="font-serif text-3xl sm:text-4xl font-normal text-ink leading-snug">
+                buat <span id="heroRecipient" class="underline decoration-brick decoration-wavy decoration-1 underline-offset-4 italic">Mash</span>, <span id="heroSubtitleText">Kalau hari ini rasanya lagi agak berat.</span>
+            </h1>
+            <p id="heroHandSubtext" class="font-hand text-2xl sm:text-[28px] text-inkLight mt-2 -rotate-1">Taruh dulu capeknya sebentar di sini ya. Nggak usah buru-buru.</p>
+        </header>
+
+        <!-- Kaset / Pemutar Lagu -->
+        <section id="musicTapeSection" class="max-w-lg relative pt-1">
+            <div class="washi-tape washi-moss w-24 h-5 absolute -top-1.5 right-8 z-20 rotate-2"></div>
+
+            <div class="zine-card bg-[#FAF6EE] p-4 sm:p-5 relative" style="transform: rotate(-0.5deg);">
+                <div class="flex items-center justify-between border-b border-dashed border-ink/30 pb-2 mb-3">
+                    <span class="font-mono text-[10px] uppercase tracking-wider text-inkLight">side a • lagu buat kamu</span>
+                    <div id="eqIndicator" class="flex items-end gap-1 h-4">
+                        <span class="eq-bar"></span>
+                        <span class="eq-bar"></span>
+                        <span class="eq-bar"></span>
+                        <span class="eq-bar"></span>
+                    </div>
+                </div>
+
+                <div id="cassetteAudioMode" class="flex items-center gap-3.5">
+                    <div class="shrink-0 w-16 h-11 bg-paperDark border border-ink rounded-[2px] p-1.5 flex flex-col justify-between relative">
+                        <div class="h-1.5 bg-brick/80 w-full"></div>
+                        <div class="flex items-center justify-around px-1">
+                            <svg id="reelLeft" class="w-4 h-4 text-ink" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="12" r="9"></circle>
+                                <circle cx="12" cy="12" r="3"></circle>
+                            </svg>
+                            <div class="w-3 h-2 border border-ink/50 bg-paper"></div>
+                            <svg id="reelRight" class="w-4 h-4 text-ink" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="12" r="9"></circle>
+                                <circle cx="12" cy="12" r="3"></circle>
+                            </svg>
+                        </div>
+                    </div>
+
+                    <div class="min-w-0 flex-1">
+                        <p id="songTitleDisplay" class="font-hand text-2xl sm:text-[26px] text-ink truncate leading-none">Hanya Untukmu - Ten2Five</p>
+                        <p id="songStatusSub" class="font-mono text-[10px] text-inkLight mt-1 truncate">masukkan URL audio/MP3 pada CONFIG.songSource</p>
+                    </div>
+
+                    <button type="button" id="cassettePlayBtn" onclick="toggleCassettePlay()" class="shrink-0 px-3.5 py-2 bg-paper border border-ink font-mono text-xs font-bold hover:bg-memoYellow active:translate-y-0.5 transition cursor-pointer">▶ putar lagu</button>
+                </div>
+
+                <div id="cassetteProgressWrap" class="mt-3 pt-2 border-t border-ink/15">
+                    <div class="flex items-center gap-2 font-mono text-[10px] text-inkLight">
+                        <span id="audioCurrentTime">0:00</span>
+                        <input type="range" id="audioSeekBar" value="0" min="0" max="100" step="1" oninput="seekCassetteAudio(this.value)" onchange="seekCassetteAudio(this.value)" class="w-full h-1.5 bg-paperDark accent-brick cursor-pointer">
+                        <span id="audioDurationTime">0:00</span>
+                    </div>
+                </div>
+
+                <audio id="customAudioPlayer" preload="metadata"></audio>
+            </div>
+        </section>
+
+        <!-- Amplop & Surat -->
+        <section class="relative pt-2">
+            <div class="washi-tape w-24 h-6 absolute -top-1 left-6 z-20 -rotate-6"></div>
+
+            <div id="closedEnvelope" onclick="unfoldLetter()" class="zine-card relative max-w-xl mx-auto p-6 sm:p-8 cursor-pointer group select-none" style="transform: rotate(-0.6deg);">
+                <div class="envelope-flap absolute top-0 left-0 right-0 h-24 bg-paperDark border-b border-ink/30 pointer-events-none" style="clip-path: polygon(0 0, 50% 92%, 100% 0);"></div>
+
+                <div class="flex justify-end mb-4 relative z-10">
+                    <div class="border border-brick/70 text-brick px-2.5 py-1 font-mono text-[10px] leading-tight rotate-3 text-center">
+                        PRIORITAS<br>
+                        <span class="font-bold">KHUSUS KAMU</span>
+                    </div>
+                </div>
+
+                <div class="py-5 text-center space-y-2 relative z-10">
+                    <p class="font-mono text-xs text-inkLight">kepada:</p>
+                    <p id="envRecipient" class="font-hand text-4xl sm:text-5xl text-ink">Mash</p>
+                </div>
+
+                <div class="pt-4 border-t border-dashed border-ink/30 flex items-center justify-between font-mono text-[11px] text-inkLight">
+                    <span>dari: <span id="envSender" class="text-ink">Cantik</span></span>
+                    <span class="group-hover:text-brick group-hover:underline transition">buka lipatan surat →</span>
+                </div>
+            </div>
+
+            <article id="openedLetter" class="max-w-2xl mx-auto relative hidden">
+                <div class="washi-tape washi-moss w-28 h-6 absolute -top-3 left-8 z-20 -rotate-3"></div>
+                <div class="washi-tape w-24 h-6 absolute -bottom-3 right-8 z-20 rotate-6"></div>
+
+                <div class="ruled-paper border border-ink p-6 sm:p-10 shadow-[5px_6px_0px_#2B2927] relative">
+                    <div class="flex flex-wrap items-baseline justify-between gap-2 pb-4 mb-4 border-b border-ink/20 font-mono text-xs text-inkLight">
+                        <span id="letterCornerNote">Dibaca pelan-pelan ya sayang</span>
+                        <button type="button" onclick="foldLetter()" class="text-ink hover:text-brick underline cursor-pointer">
+                            [ lipat kembali ]
+                        </button>
+                    </div>
+
+                    <p class="font-hand text-3xl sm:text-4xl text-ink mb-4">
+                        hai <span id="letterRecipient">Mash</span>,
+                    </p>
+
+                    <div id="letterBodyText" class="font-serif text-[17px] sm:text-[18px] text-ink whitespace-pre-line leading-[2.1rem]"></div>
+
+                    <div class="mt-8 pt-4 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+                        <div>
+                            <p class="font-mono text-xs text-inkLight">peluk dari jauh,</p>
+                            <p id="letterSender" class="font-hand text-3xl sm:text-4xl text-brick mt-1 -rotate-1">Cantik</p>
+                        </div>
+
+                        <div id="letterPsNote" class="font-hand text-2xl text-moss rotate-2 self-start sm:self-end">*ps: jangan lupa makan yang bener hari ini!</div>
+                    </div>
+                </div>
+            </article>
+        </section>
+
+        <!-- Sketsa Peluk & Saku Penyemangat -->
+        <section class="grid grid-cols-1 md:grid-cols-12 gap-8 items-start pt-4">
+            <div class="md:col-span-7 relative">
+                <div class="washi-tape washi-brick w-24 h-6 absolute -top-3 right-10 z-20 rotate-3"></div>
+
+                <div class="zine-card p-5 sm:p-6 bg-paper" style="transform: rotate(0.7deg);">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="font-mono text-xs uppercase tracking-wider text-inkLight">01 / ruang peluk</span>
+                        <span class="font-mono text-xs border border-ink px-2 py-0.5 bg-paperDark">
+                            tercatat: <strong id="hugCounterDisplay">0</strong>x peluk
+                        </span>
+                    </div>
+
+                    <div id="hugCanvas" class="relative h-52 bg-[#FAF7F0] border border-dashed border-ink/40 flex flex-col items-center justify-center overflow-hidden px-4">
+                        <div class="absolute bottom-7 w-52 h-[1.5px] bg-ink/25 rounded-full"></div>
+
+                        <div class="hug-group-sway relative flex items-end justify-center z-10 mt-2">
+                            <div class="sketch-char-left -mr-2 relative z-20">
+                                <svg width="104" height="122" viewBox="0 0 110 128" fill="none">
+                                    <path d="M34 40 C30 23, 41 14, 55 15 C69 15, 76 25, 73 40 C70 31, 63 28, 57 31 C52 26, 45 28, 39 33 Z" fill="#2B2927" stroke="#2B2927" stroke-width="1.6"/>
+                                    <path d="M36 36 C35 52, 42 62, 54 62 C66 62, 72 52, 71 36" stroke="#2B2927" stroke-width="2" fill="#FAF7F0"/>
+                                    <path d="M44 45 Q47 42 50 45 M58 45 Q61 42 64 45" stroke="#2B2927" stroke-width="2" stroke-linecap="round"/>
+                                    <path d="M51 53 Q54.5 56 58 53" stroke="#2B2927" stroke-width="1.8" stroke-linecap="round"/>
+                                    <path d="M34 63 L29 104 L77 104 L72 63 Z" fill="#F6F1E7" stroke="#2B2927" stroke-width="2"/>
+                                    <g class="hug-arm-front">
+                                        <path d="M68 69 C82 68, 92 72, 89 79 C86 84, 73 82, 65 79" fill="#FAF7F0" stroke="#2B2927" stroke-width="2" stroke-linecap="round"/>
+                                    </g>
+                                </svg>
+                            </div>
+
+                            <div class="sketch-char-right -ml-2 relative z-10">
+                                <svg width="104" height="122" viewBox="0 0 110 128" fill="none">
+                                    <path d="M37 40 C35 22, 46 14, 58 14 C71 14, 78 23, 75 40 C71 31, 62 27, 52 28 C46 29, 41 33, 37 40 Z" fill="#2B2927" stroke="#2B2927" stroke-width="1.6"/>
+                                    <path d="M38 36 C37 52, 44 62, 56 62 C67 62, 73 52, 72 36" stroke="#2B2927" stroke-width="2" fill="#FAF7F0"/>
+                                    <path d="M45 45 Q48 42 51 45 M59 45 Q62 42 65 45" stroke="#2B2927" stroke-width="2" stroke-linecap="round"/>
+                                    <path d="M52 53 Q55.5 56 59 53" stroke="#2B2927" stroke-width="1.8" stroke-linecap="round"/>
+                                    <path d="M38 63 L34 104 L77 104 L72 63 Z" fill="#DCE3D5" stroke="#2B2927" stroke-width="2"/>
+                                    <path d="M41 70 C28 69, 19 73, 22 79 C25 84, 37 82, 43 79" fill="#FAF7F0" stroke="#2B2927" stroke-width="2" stroke-linecap="round"/>
+                                </svg>
+                            </div>
+                        </div>
+
+                        <p id="hugCaption" class="font-hand text-2xl text-inkLight mt-1">
+                            lagi nungguin kamu pencet tombol di bawah...
+                        </p>
+                    </div>
+
+                    <div class="mt-4 flex flex-col sm:flex-row items-center justify-between gap-3">
+                        <button type="button" onclick="doVirtualHug()" class="w-full sm:w-auto px-5 py-2.5 bg-brick text-paper font-mono text-xs font-bold border border-ink shadow-[2px_3px_0px_#2B2927] hover:bg-[#a83c3e] active:translate-x-[1px] active:translate-y-[2px] active:shadow-none transition cursor-pointer">
+                            peluk sebentar di sini
+                        </button>
+                        <span class="font-hand text-2xl text-inkLight">(boleh dipencet berkali-kali)</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="md:col-span-5 relative">
+      <div class="md:col-span-5 relative">
+        <div class="zine-card-soft p-5 bg-paperDark/70 -rotate-[1.2deg]">
+          <div class="flex items-center justify-between gap-2 mb-1.5">
+            <span class="font-mono text-xs uppercase tracking-wider text-inkLight">02 / saku penyemangat</span>
+            <span id="noteIndexBadge" class="font-mono text-[11px] text-inkLight">1/5</span>
+          </div>
+          <p id="pocketNoteIntro" class="font-mono text-[11px] text-inkLight leading-relaxed mb-3"></p>
+          <div class="relative pt-2 pb-1">
+            <div class="absolute inset-x-2 top-3 bottom-0 bg-memoSage border border-ink/40 rotate-2"></div>
+            <div class="absolute inset-x-1 top-2.5 bottom-0.5 bg-memoPink border border-ink/40 -rotate-2"></div>
+            <div id="pocketNoteCard" onclick="nextPocketNote()" class="relative border border-ink p-5 min-h-[150px] flex flex-col justify-between cursor-pointer shadow-[2px_3px_0_#2B2927] rotate-[0.8deg] select-none bg-memoYellow">
+              <p id="pocketNoteText" class="font-hand text-2xl sm:text-[28px] text-ink leading-snug"></p>
+              <div class="flex justify-end pt-3"><span class="font-mono text-[10px] text-inkLight underline">tarik kertas lain ↻</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="max-w-xl mx-auto pt-2">
+      <div class="zine-card-soft bg-[#FAF7F0] p-6 relative -rotate-[0.4deg]">
+        <div class="washi-tape w-20 h-5 absolute -top-2.5 left-1/2 -translate-x-1/2 rotate-1"></div>
+        <div class="flex items-center justify-between gap-2 border-b border-ink/20 pb-2.5 mb-4">
+          <h2 class="font-mono text-xs uppercase tracking-wider font-bold text-ink">03 / hal-hal kecil buat kamu hari ini</h2>
+          <span class="font-hand text-2xl text-moss hidden sm:inline">centang pelan-pelan</span>
+        </div>
+        <ul class="space-y-3 font-serif text-[16px] text-ink" id="dailyChecklist"></ul>
+        <p id="checklistFeedback" class="font-hand text-2xl text-moss mt-4 hidden">nah gitu dong, satu-satu aja pelan-pelan :)</p>
+      </div>
+    </section>
+
+    <footer class="pt-6 pb-4 text-center space-y-1">
+      <p class="font-hand text-2xl text-inkLight">dibuat pelan-pelan khusus buat kamu.</p>
+      <p class="font-mono text-[10px] text-inkLight/80">catatan kecil • disimpan di halaman ini saja</p>
+    </footer>
+  </main>
+
+  <script>
+    const CONFIG = {
+      locationLabel: "jakarta",
+      zineTag: "Hey, there! Got you something",
+      heroSubtitle: "Kalau hari ini rasanya lagi agak berat.",
+      heroHandSubtext: "Taruh dulu capeknya sebentar di sini ya. Nggak usah buru-buru.",
+      recipient: "Mash",
+      sender: "Cantik",
+      cornerNote: "Dibaca pelan-pelan ya sayang",
+      letterBody: "Thank you for telling me how you feel, you don’t have to be sorry for being busy, that’s your responsibility and i won’t get upset because you’re doing your job sayangku:3 Thank you for spending your time with me. It doesn’t matter to me how much time you spend with me, what matters is that i’m still with you\n\nI understand that your job is draining, maybe you need some space to recharge, or you can come talk to me and  tell me everything. Whatever you choose, i’ll respect it\n\nThank you for working so hard. You deserve a break for all your hard work. You don’t need to push yourself if it’s too much for you, you’ve already done a great job ♥️",
+      letterPs: "*ps: jangan lupa makan yang bener hari ini!",
+      pocketNoteIntro: "kumpulan sobekan kertas kecil. ambil satu kalau lagi butuh pengingat:",
+      pocketNotes: [
+        "It’s okay if we don’t spend a lot of time together. Yang penting kamu masih di sini",
+        "Kalau kepalanya lagi berisik, tarik napas dulu. Nggak semua hal harus selesai detik ini juga",
+        "Kamu berhak istirahat tanpa harus ngerasa bersalah",
+        "Kalau lagi capek banget, inget ada aku yang selalu siap dengerin cerita kamu:3",
+        "Jangan lupa makan enak hari ini, kamu udah kerja keras <3"
+      ],
+      checklistItems: [
+        "Minum segelas air putih dulu",
+        "Lemasin bahu & tarik napas panjang tiga kali",
+        "Jangan terlalu keras nyalahin diri sendiri hari ini",
+        "Kabari aku kalau butuh teman cerita (atau cuma pengen diem bareng)"
+      ],
+      songTitle: "Hanya Untukmu - Ten2Five",
+      songSource: ""
+    };
+
+    const $ = id => document.getElementById(id);
+    const setText = (ids, val) => ids.forEach(id => $(id).textContent = val);
+    let hugCount = 0, noteIdx = 0, rainCtx, rainGain, isRainOn = false;
+    const noteColors = ['bg-memoYellow', 'bg-memoSage', 'bg-memoPink'];
+    const hugCaptions = [
+      "peluk diterima. tarik napas pelan-pelan ya.",
+      "nggak apa-apa kalau hari ini kerasa berat.",
+      "aku di sini kalau kamu butuh jeda sebentar.",
+      "udah cukup kerja kerasnya buat detik ini, istirahat dulu."
+    ];
+
+    function renderAll() {
+      const d = new Date().toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }).toLowerCase();
+      $('topLocationDate').textContent = `${CONFIG.locationLabel ? CONFIG.locationLabel.toLowerCase() + ' • ' : ''}${d}`;
+      setText(['zineTagBadge'], CONFIG.zineTag);
+      setText(['heroRecipient', 'envRecipient', 'letterRecipient'], CONFIG.recipient);
+      setText(['heroSubtitleText'], CONFIG.heroSubtitle);
+      setText(['heroHandSubtext'], CONFIG.heroHandSubtext);
+      setText(['envSender', 'letterSender'], CONFIG.sender);
+      setText(['letterCornerNote'], CONFIG.cornerNote);
+      setText(['letterBodyText'], CONFIG.letterBody);
+      setText(['letterPsNote'], CONFIG.letterPs);
+      setText(['pocketNoteIntro'], CONFIG.pocketNoteIntro);
+      setText(['songTitleDisplay'], CONFIG.songTitle);
+
+      const audio = $('customAudioPlayer');
+      if (CONFIG.songSource) { audio.src = CONFIG.songSource; $('songStatusSub').textContent = 'siap diputar'; }
+
+      renderPocketNote();
+      $('dailyChecklist').innerHTML = CONFIG.checklistItems.map((item, i) => `
+        <li class="check-item"><input type="checkbox" id="chk_${i}" class="hidden" onchange="onCheckToggle()"><label for="chk_${i}" class="flex items-center gap-3 cursor-pointer select-none"><svg width="20" height="20" viewBox="0 0 22 22" fill="none" class="shrink-0"><path d="M3 4 L19 3 L18 19 L4 18 Z" stroke="#2B2927" stroke-width="1.6" stroke-linejoin="round"/><path class="hand-box-check" d="M5 11 L10 16 L19 5" stroke="#BC4749" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="check-text transition-colors">${item}</span></label></li>`).join('');
+      onCheckToggle();
+    }
+
+    const toggleLetter = open => { $('closedEnvelope').classList.toggle('hidden', open); $('openedLetter').classList.toggle('hidden', !open); };
+
+    function doVirtualHug() {
+      hugCount++;
+      $('hugCounterDisplay').textContent = hugCount;
+      $('hugCanvas').classList.add('is-hugging');
+      $('hugCaption').textContent = hugCaptions[(hugCount - 1) % hugCaptions.length];
+      const h = Object.assign(document.createElement('div'), {
+        className: 'ink-heart-particle font-hand text-3xl text-brick font-bold',
+        textContent: '♥'
+      });
+      h.style.cssText = `left:${innerWidth / 2 + (Math.random() * 80 - 40)}px;top:${innerHeight / 2}px`;
+      document.body.appendChild(h);
+      setTimeout(() => h.remove(), 1700);
+    }
+
+    function renderPocketNote() {
+      const notes = CONFIG.pocketNotes.length ? CONFIG.pocketNotes : ["Semangat ya hari ini."];
+      const card = $('pocketNoteCard');
+      card.classList.remove('bg-memoYellow', 'bg-memoSage', 'bg-memoPink', 'note-slip-anim');
+      void card.offsetWidth;
+      card.classList.add(noteColors[noteIdx % noteColors.length], 'note-slip-anim');
+      $('pocketNoteText').textContent = `"${notes[noteIdx % notes.length]}"`;
+      $('noteIndexBadge').textContent = `${(noteIdx % notes.length) + 1}/${notes.length}`;
+    }
+    const nextPocketNote = () => { noteIdx++; renderPocketNote(); };
+    const onCheckToggle = () => $('checklistFeedback').classList.toggle('hidden', ![...document.querySelectorAll('#dailyChecklist input')].some(b => b.checked));
+
+    function setCassetteState(playing, sub) {
+      $('cassettePlayBtn').textContent = playing ? '❚❚ jeda' : '▶ putar lagu';
+      ['eqIndicator', 'reelLeft', 'reelRight'].forEach((id, i) => $(id).classList.toggle(i ? 'tape-spinning' : 'eq-playing', playing));
+      if (sub) $('songStatusSub').textContent = sub;
+    }
+
+    function toggleCassettePlay() {
+      const audio = $('customAudioPlayer');
+      if (!audio.src) return void ($('songStatusSub').textContent = 'belum ada URL audio di CONFIG.songSource');
+      if (audio.paused) audio.play().then(() => setCassetteState(true, 'sedang diputar...')).catch(() => $('songStatusSub').textContent = 'gagal memutar audio (cek URL / izin browser)');
+      else { audio.pause(); setCassetteState(false, 'dijeda'); }
+    }
+
+    const fmt = s => !isFinite(s) || s < 0 ? '0:00' : `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+    const seekCassetteAudio = v => { const a = $('customAudioPlayer'); if (a.duration) a.currentTime = (v / 100) * a.duration; };
+
+    const audioEl = $('customAudioPlayer');
+    audioEl.addEventListener('loadedmetadata', () => $('audioDurationTime').textContent = fmt(audioEl.duration));
+    audioEl.addEventListener('timeupdate', () => {
+      if (!audioEl.duration) return;
+      $('audioCurrentTime').textContent = fmt(audioEl.currentTime);
+      $('audioDurationTime').textContent = fmt(audioEl.duration);
+      $('audioSeekBar').value = Math.floor((audioEl.currentTime / audioEl.duration) * 100);
+    });
+    audioEl.addEventListener('ended', () => { setCassetteState(false, 'selesai diputar'); $('audioSeekBar').value = 0; $('audioCurrentTime').textContent = '0:00'; });
+
+    function toggleRainSound() {
+      const st = $('rainStateText');
+      if (!isRainOn) {
+        if (!rainCtx) {
+          rainCtx = new (window.AudioContext || window.webkitAudioContext)();
+          const buf = rainCtx.createBuffer(1, 2 * rainCtx.sampleRate, rainCtx.sampleRate);
+          const data = buf.getChannelData(0);
+          for (let i = 0; i < data.length; i++) data[i] = Math.random() * 2 - 1;
+          const src = Object.assign(rainCtx.createBufferSource(), { buffer: buf, loop: true });
+          const filter = Object.assign(rainCtx.createBiquadFilter(), { type: 'bandpass', frequency: { value: 1100 }, Q: { value: .7 } });
+          rainGain = rainCtx.createGain(); rainGain.gain.value = .08;
+          src.connect(filter); filter.connect(rainGain); rainGain.connect(rainCtx.destination);
+          src.start(0);
+        }
+        if (rainCtx.state === 'suspended') rainCtx.resume();
+        rainGain.gain.setTargetAtTime(.08, rainCtx.currentTime, .05);
+        isRainOn = true; st.textContent = 'on'; st.className = 'font-bold text-moss';
+      } else {
+        rainGain?.gain.setTargetAtTime(.0001, rainCtx.currentTime, .05);
+        isRainOn = false; st.textContent = 'off'; st.className = 'font-bold text-inkLight';
+      }
+    }
+
+    renderAll();
+  </script>
+</body>
+</html>
